@@ -1,0 +1,10 @@
+id = "0e3910fb-2fb7-4b5b-8d2c-37a4c8b0fc9e"
+name = "Wind farm (Redis)"
+type = "redis"
+
+[connection]
+host = "redis"
+port = 6379
+user = ""
+password = ""
+database = "0"

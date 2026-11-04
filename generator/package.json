@@ -1,0 +1,13 @@
+{
+  "name": "windfarm-generator",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "redis": "5.12.1"
+  }
+}

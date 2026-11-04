@@ -1,0 +1,36 @@
+name: dashtera-example-redis-windfarm
+
+services:
+  # Redis Stack server: Redis with RedisTimeSeries. The data is live only: the streams are capped and the
+  # vibration series keeps one minute, so memory stays flat.
+  redis:
+    image: redis/redis-stack-server:7.4.0-v8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  # Simulated 80-turbine offshore wind farm, writing into Redis in a 6-minute loop.
+  generator:
+    build: ./generator
+    restart: unless-stopped
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379
+
+  # Dashtera gateway: connects out to Dashtera and starts the Redis connector as a local container
+  # on this compose network, where it reaches Redis at redis:6379.
+  gateway:
+    image: dashtera/gateway:latest
+    restart: unless-stopped
+    depends_on:
+      - redis
+    environment:
+      RUNTIME_NETWORK_MODE: dashtera-example-redis-windfarm
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./gateway/config:/app/config
+
+networks:
+  default:
+    name: dashtera-example-redis-windfarm

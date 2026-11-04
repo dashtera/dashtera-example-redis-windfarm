@@ -2,7 +2,9 @@
 
 A Dashtera example: a simulated 80-turbine offshore wind farm streams its state into Redis every second, plus 1 kHz gearbox vibration from one turbine whose bearing is failing. The farm runs a 6-minute story in a loop: a gust front, a turbine trip, a grid limit and a bearing alarm. The data goes into Redis Streams and RedisTimeSeries.
 
-This repository runs Redis and the wind farm simulator on your own machine with Docker Compose, and connects Redis to [Dashtera](https://dashtera.com/) through the Dashtera gateway. Then build your own dashboard from it. Below is the one we built.
+https://github.com/user-attachments/assets/3e13798c-3eac-45b5-a6f8-62a425d15dd0
+
+This repository runs Redis and the wind farm simulator on your own machine with Docker Compose, and connects Redis to [Dashtera](https://dashtera.com/) through the Dashtera gateway. Then build your own dashboard from it. Above is the one we built.
 
 ## Requirements
 
